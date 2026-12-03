@@ -1,16 +1,15 @@
 /* Migrante Pizza — landing franquicia
    Envío de leads.
    ------------------------------------------------------------------
-   El endpoint replica el de la landing de Santas Alitas
-   (POST /api/submit-lead, mismo payload LeadInput), que en ese
-   proyecto vive en su propio api-server: guarda el lead y lo
-   reenvía al CRM HERO con la clave en servidor (nunca en el
-   navegador). Este sitio es estático y NO tiene api-server, así
-   que el POST solo funciona si detrás de esta landing se conecta
-   el mismo api-server. Si el POST falla, el formulario abre el
-   correo del candidato con los datos listos para enviarse a
-   franquicias@xbrands.mx (el lead queda etiquetado como
-   Migrante / "X Brands (multimarca)" en el asunto y el cuerpo).
+   El formulario manda el lead directo al ERP de Alianzas
+   (POST https://elsantuariobrands.lovable.app/api/public/captar-lead),
+   el mismo endpoint público que usan las landings de Santas y Cheesy
+   y el bot. La fuente es "landing-migrante" (marca Migrante) y su
+   api_key identifica el origen; la llave va en el navegador porque
+   el endpoint es público y solo identifica la fuente. El lead cae
+   en leads_franquicia con crm='migrante' (módulo Migrante Leads).
+   Si el POST falla, el formulario abre el correo del candidato con
+   los datos listos para enviarse a franquicias@xbrands.mx.
    ------------------------------------------------------------------ */
 (function () {
   "use strict";
@@ -51,12 +50,6 @@
       fbclid: p.get("fbclid") || undefined,
       landing_page: window.location.href
     };
-  }
-
-  function territorioDe(estado) {
-    if (estado === "Ciudad de México") return "CDMX";
-    if (estado === "Estado de México") return "EDOMEX";
-    return "FUERA";
   }
 
   /* ---------- Formulario ---------- */
@@ -119,26 +112,22 @@
       return;
     }
 
-    var payload = {
-      nombre: nombre.value.trim(),
-      whatsapp: wa,
-      codigoPais: "52",
-      email: email.value.trim(),
-      ciudad: ciudad.value.trim(),
-      territorio: territorioDe(estado.value),
-      estado: estado.value,
-      deviceId: getDeviceId(),
-      consentimientoPrivacidad: true,
-      consentimientoMarketing: false,
-      answers: [
-        {
-          questionId: 0,
-          questionText: "Marca de interés",
-          answerId: "migrante",
-          answerText: "Migrante — X Brands (multimarca)"
-        }
-      ],
-      atribucion: getUtm()
+    var utm = getUtm();
+    var erpPayload = {
+      api_key: "9b9180044a0998aa087781931b0e2745cadb2e1f",
+      marca: "Migrante",
+      nombre_completo: nombre.value.trim(),
+      telefono: wa,
+      correo: email.value.trim(),
+      ciudad_estado: ciudad.value.trim() + ", " + estado.value,
+      consentimiento_privacidad: true,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
+      utm_content: utm.utm_content,
+      utm_term: utm.utm_term,
+      landing_path: utm.landing_page,
+      visitante_id: getDeviceId()
     };
 
     submitBtn.disabled = true;
@@ -147,10 +136,10 @@
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, 8000);
 
-    fetch("/api/submit-lead", {
+    fetch("https://elsantuariobrands.lovable.app/api/public/captar-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(erpPayload),
       signal: controller.signal
     })
       .then(function (res) {
@@ -159,23 +148,23 @@
         return res.json().catch(function () { return {}; });
       })
       .then(function () {
-        showSuccess("¡Listo, " + payload.nombre.split(" ")[0] + "! Recibimos tus datos. El equipo de X Brands te contactará para la llamada de calificación.");
+        showSuccess("¡Listo, " + erpPayload.nombre_completo.split(" ")[0] + "! Recibimos tus datos. El equipo de X Brands te contactará para la llamada de calificación.");
         form.reset();
       })
       .catch(function () {
-        // Sin api-server detrás de este sitio estático: respaldo por correo.
+        // Respaldo por correo si el ERP no responde.
         clearTimeout(timeout);
-        var subject = "Quiero mi franquicia Migrante — " + payload.nombre + " (" + payload.ciudad + ", " + payload.estado + ")";
+        var subject = "Quiero mi franquicia Migrante — " + nombre.value.trim() + " (" + ciudad.value.trim() + ", " + estado.value + ")";
         var body = [
           "Hola equipo X Brands,",
           "",
           "Quiero información de la franquicia Migrante (X Brands multimarca).",
           "",
-          "Nombre: " + payload.nombre,
-          "WhatsApp: +52 " + payload.whatsapp,
-          "Correo: " + payload.email,
-          "Ciudad: " + payload.ciudad,
-          "Estado: " + payload.estado,
+          "Nombre: " + nombre.value.trim(),
+          "WhatsApp: +52 " + wa,
+          "Correo: " + email.value.trim(),
+          "Ciudad: " + ciudad.value.trim(),
+          "Estado: " + estado.value,
           "",
           "Me interesa la llamada de calificación para conocer las cifras del modelo.",
           "",
