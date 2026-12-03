@@ -18,6 +18,18 @@
   --sombra: 0 10px 30px rgba(0, 0, 0, .12);
   --fuente-titulo: "Bebas Neue", "Arial Narrow", sans-serif;
   --fuente-texto: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* --- Papel rasgado (v2, lenguaje del manual de identidad) --- */
+  /* Polígonos dentados para tarjetas y fotos tipo papel arrancado */
+  --rasgado-a: polygon(1.5% 2%, 6% 0%, 11% 1.8%, 17% 0.3%, 23% 2%, 29% 0%, 35% 1.6%, 41% 0.4%, 47% 2%, 53% 0%, 59% 1.8%, 65% 0.2%, 71% 2%, 77% 0%, 83% 1.6%, 89% 0.3%, 95% 1.8%, 99% 0.6%, 100% 6%, 98.6% 14%, 100% 22%, 98.8% 31%, 100% 40%, 98.5% 49%, 100% 58%, 98.7% 67%, 100% 76%, 98.6% 85%, 99.8% 94%, 96% 99.5%, 90% 98%, 84% 100%, 78% 98.2%, 72% 99.8%, 66% 98%, 60% 100%, 54% 98.3%, 48% 99.7%, 42% 98%, 36% 100%, 30% 98.2%, 24% 99.8%, 18% 98%, 12% 100%, 6% 98.3%, 1% 99.6%, 0% 93%, 1.4% 85%, 0% 76%, 1.2% 67%, 0% 58%, 1.5% 49%, 0% 40%, 1.3% 31%, 0% 22%, 1.4% 13%, 0% 5%);
+  --rasgado-b: polygon(0.8% 1%, 7% 2.2%, 13% 0%, 19% 1.6%, 25% 0.4%, 32% 2.2%, 38% 0%, 44% 1.8%, 51% 0.2%, 57% 2%, 63% 0%, 70% 1.7%, 76% 0.3%, 82% 2.1%, 88% 0%, 94% 1.5%, 99.2% 0.8%, 100% 9%, 98.4% 18%, 100% 27%, 98.6% 36%, 100% 45%, 98.3% 54%, 100% 63%, 98.7% 72%, 100% 81%, 98.5% 90%, 99.6% 97%, 94% 99%, 87% 100%, 81% 98.4%, 74% 99.6%, 68% 98.2%, 61% 100%, 55% 98.5%, 48% 99.8%, 42% 98%, 35% 100%, 29% 98.4%, 22% 99.7%, 16% 98%, 9% 100%, 3% 98.6%, 0.6% 96%, 0% 88%, 1.6% 79%, 0% 70%, 1.3% 61%, 0% 52%, 1.5% 43%, 0% 34%, 1.2% 25%, 0% 16%, 1.6% 8%);
+  --rasgado-c: polygon(1% 0.8%, 9% 0%, 17% 1%, 25% 0.2%, 33% 1%, 41% 0%, 49% 0.9%, 57% 0.1%, 65% 1%, 73% 0%, 81% 0.9%, 89% 0.2%, 97% 0.8%, 99.5% 0.4%, 100% 8%, 99.2% 20%, 100% 33%, 99.3% 46%, 100% 58%, 99.2% 71%, 100% 84%, 99.4% 95%, 93% 99.4%, 85% 100%, 77% 99.2%, 69% 100%, 61% 99.3%, 53% 100%, 45% 99.2%, 37% 100%, 29% 99.3%, 21% 100%, 13% 99.2%, 5% 100%, 0.8% 96%, 0% 88%, 0.9% 76%, 0% 64%, 0.8% 52%, 0% 40%, 0.9% 28%, 0% 16%, 0.8% 6%);
+  /* Grano sutil de papel (ruido SVG, sin archivos nuevos) */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Máscara dentada para la tira de transición entre secciones (se repite en X) */
+  --tira-rasgada: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='24' viewBox='0 0 480 24'%3E%3Cpath d='M0,12 L18,6 L36,13 L58,7 L79,14 L101,6 L122,12 L145,7 L167,13 L188,6 L210,12 L232,7 L255,13 L276,6 L298,12 L320,7 L342,13 L363,6 L385,12 L407,7 L428,13 L450,6 L468,11 L480,12 L480,24 L0,24 Z' fill='%23000'/%3E%3C/svg%3E");
+  /* Línea curva fina con puntos (proceso, solo escritorio) */
+  --linea-curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24'%3E%3Cpath d='M0,12 Q40,5 80,12 T160,12 T240,12 T320,12' fill='none' stroke='%23d8c9a3' stroke-width='2'/%3E%3Ccircle cx='80' cy='12' r='4' fill='%23d8c9a3'/%3E%3Ccircle cx='240' cy='12' r='4' fill='%23d8c9a3'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -185,7 +197,7 @@ a:hover { color: var(--arena); }
 .hero-note { font-size: .82rem; color: rgba(255, 255, 255, .75); margin: 0; }
 
 /* ---------- Secciones ---------- */
-.section { padding: 4.2rem 0; }
+.section { padding: 4.2rem 0; position: relative; }
 .section h2 { margin-bottom: .35em; }
 .inversion { background: var(--blanco); }
 .incluye { background: var(--aire); }
@@ -198,30 +210,137 @@ a:hover { color: var(--arena); }
 .form-section { background: var(--verde); color: var(--blanco); }
 .form-section h2 { color: var(--blanco); }
 
+/* --- v2 papel rasgado: grano de papel en secciones claras y verdes --- */
+.inversion, .incluye, .proceso, .historia, .faq, .form-section, .site-footer {
+  background-image: var(--grano);
+}
+
+/* --- v2: transición de papel rasgado entre secciones ---
+   Una tira con el color de la sección, borde superior dentado (máscara),
+   que se asoma 13 px sobre la sección anterior. El hero no se toca:
+   es la primera sección (.inversion) la que trae su propia tira. */
+.section:not(.proceso):not(.form-section)::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  -webkit-mask-image: var(--tira-rasgada);
+  mask-image: var(--tira-rasgada);
+  -webkit-mask-size: 480px 26px;
+  mask-size: 480px 26px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+}
+.inversion::before, .historia::before { background-color: var(--blanco); }
+.incluye::before, .faq::before, .site-footer::before { background-color: var(--aire); }
+/* Las secciones verdes usan ::after para la tira (::before es la marca de agua) */
+.proceso::after, .form-section::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background-color: var(--verde);
+  -webkit-mask-image: var(--tira-rasgada);
+  mask-image: var(--tira-rasgada);
+  -webkit-mask-size: 480px 26px;
+  mask-size: 480px 26px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+}
+
+/* --- v2: regla corta color arena bajo los títulos de sección --- */
+.section h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  background: var(--arena);
+  margin-top: .45em;
+}
+/* --- v2: títulos display con efecto rugoso/desgastado SUTIL (filtro SVG) --- */
+.section h2 { filter: url(#rugoso); }
+
+/* --- v2: marca de agua vertical gigante "MIGRANTE" en secciones verdes --- */
+.proceso::before, .form-section::before {
+  content: "MIGRANTE";
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  right: 4px;
+  z-index: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  letter-spacing: .14em;
+  color: rgba(242, 239, 228, .07);
+  pointer-events: none;
+}
+.proceso > .container, .form-section > .container { position: relative; z-index: 1; }
+
 /* ---------- Tarjetas ---------- */
 .cards-3 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.2rem;
   margin: 2rem 0;
 }
+/* v2: tarjetas tipo papel rasgado — borde dentado, leve rotación alternada,
+   sombra suave de papel; se solapan un poco como collage */
 .card {
   background: var(--aire);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1.4rem 1.3rem;
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem 1.4rem;
+  clip-path: var(--rasgado-a);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .10));
+  transform: rotate(-.6deg);
+}
+.cards-3 .card:nth-child(even) {
+  clip-path: var(--rasgado-b);
+  transform: rotate(.6deg);
 }
 .card h3 { color: var(--verde); margin-bottom: .3em; }
 .card p { margin: 0; color: var(--texto-claro); font-size: .96rem; }
 .incluye .card { background: var(--blanco); }
+/* v2: en Inversión, las 3 tarjetas alternan aire / verde / arena */
+.inversion .cards-3 .card:nth-child(2) { background: var(--verde); }
+.inversion .cards-3 .card:nth-child(3) { background: var(--arena); }
+.inversion .cards-3 .card:nth-child(2) h3,
+.inversion .cards-3 .card:nth-child(3) h3 { color: var(--blanco); }
+.inversion .cards-3 .card:nth-child(2) p,
+.inversion .cards-3 .card:nth-child(3) p { color: rgba(242, 239, 228, .88); }
+/* v2: en Qué incluye, el patrón se repite cada 3: blanco / verde / arena */
+.incluye .cards-3 .card:nth-child(3n+2) { background: var(--verde); }
+.incluye .cards-3 .card:nth-child(3n) { background: var(--arena); }
+.incluye .cards-3 .card:nth-child(3n+2) h3,
+.incluye .cards-3 .card:nth-child(3n) h3 { color: var(--blanco); }
+.incluye .cards-3 .card:nth-child(3n+2) p,
+.incluye .cards-3 .card:nth-child(3n) p { color: rgba(242, 239, 228, .88); }
 
 .note-box {
   background: var(--aire);
   border-left: 5px solid var(--arena);
-  border-radius: 0 var(--radio) var(--radio) 0;
-  padding: 1.1rem 1.3rem;
+  border-radius: 0;
+  padding: 1.2rem 1.4rem;
   margin: 0 0 2rem;
   font-size: .98rem;
+  /* v2: tira de papel rasgado */
+  clip-path: var(--rasgado-b);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .08));
+  transform: rotate(-.4deg);
 }
 .note-box strong { display: block; color: var(--verde); margin-bottom: .2em; }
 
@@ -229,19 +348,36 @@ a:hover { color: var(--arena); }
 .photo-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.2rem;
   margin-top: 2.2rem;
 }
-.photo-row figure { margin: 0; }
+/* v2: foto impresa — marco blanco fino, borde rasgado, leve rotación */
+.photo-row figure {
+  margin: 0;
+  background: var(--blanco);
+  padding: 10px 10px 0;
+  clip-path: var(--rasgado-a);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .14));
+  transform: rotate(-1deg);
+}
+.photo-row figure:nth-child(2) {
+  clip-path: var(--rasgado-b);
+  transform: rotate(1deg);
+}
+.photo-row figure:nth-child(3) {
+  clip-path: var(--rasgado-a);
+  transform: rotate(-.6deg);
+}
 .photo-row img {
   width: 100%;
   height: 250px;
   object-fit: cover;
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  border-radius: 0;
+  box-shadow: none;
 }
 .photo-row figcaption {
-  margin-top: .55rem;
+  margin-top: 0;
+  padding: .55rem .3rem .9rem;
   font-size: .85rem;
   font-weight: 600;
   color: var(--texto-claro);
@@ -256,13 +392,28 @@ a:hover { color: var(--arena); }
   grid-template-columns: 1fr;
   gap: 1rem;
   counter-reset: step;
+  position: relative;
 }
+/* v2: tiras rasgadas numeradas, alternando crema y verde translúcido */
 .steps li {
   background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: var(--radio);
-  padding: 1.3rem 1.3rem 1.2rem;
+  border: none;
+  border-radius: 0;
+  padding: 1.4rem 1.4rem 1.3rem;
+  clip-path: var(--rasgado-a);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .18));
+  transform: rotate(-.6deg);
+  position: relative;
 }
+.steps li:nth-child(even) {
+  clip-path: var(--rasgado-b);
+  transform: rotate(.6deg);
+}
+/* v2: tiras impares en crema, como las del manual */
+.steps li:nth-child(odd) { background: var(--aire); }
+.steps li:nth-child(odd) h3 { color: var(--verde); }
+.steps li:nth-child(odd) p { color: var(--texto-claro); }
+.steps li:nth-child(odd) .step-num { color: var(--arena); }
 .step-num {
   display: block;
   font-family: var(--fuente-titulo);
@@ -284,10 +435,14 @@ a:hover { color: var(--arena); }
 .historia-grid { display: grid; grid-template-columns: 1fr; gap: 2.2rem; }
 .historia blockquote {
   margin: 1.6rem 0;
-  padding: 1.1rem 1.3rem;
+  padding: 1.2rem 1.4rem;
   border-left: 5px solid var(--verde);
   background: var(--aire);
-  border-radius: 0 var(--radio) var(--radio) 0;
+  border-radius: 0;
+  /* v2: tira de papel rasgado */
+  clip-path: var(--rasgado-b);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .08));
+  transform: rotate(.4deg);
 }
 .historia blockquote p { margin: 0 0 .7em; font-size: .98rem; }
 .historia blockquote p:last-child { margin-bottom: 0; }
@@ -299,10 +454,15 @@ a:hover { color: var(--arena); }
 }
 .pillars h3 { font-size: 1.4rem; margin-bottom: .2em; }
 .pillars p { margin: 0; font-size: .92rem; color: var(--texto-claro); }
+/* v2: foto impresa — marco blanco fino, borde rasgado, leve rotación */
 .historia-media img {
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  border: 10px solid var(--blanco);
+  border-radius: 0;
+  box-shadow: none;
   width: 100%;
+  clip-path: var(--rasgado-a);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .14));
+  transform: rotate(1deg);
 }
 .photo-caption {
   margin-top: .8rem;
@@ -314,10 +474,13 @@ a:hover { color: var(--arena); }
 /* ---------- FAQ ---------- */
 .faq details {
   background: var(--blanco);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1rem 1.2rem;
+  border: none;
+  border-radius: 0;
+  padding: 1.1rem 1.3rem;
   margin-bottom: .7rem;
+  /* v2: papel rasgado sutil (variante de dientes pequeños) */
+  clip-path: var(--rasgado-c);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .07));
 }
 .faq summary {
   cursor: pointer;
@@ -348,9 +511,12 @@ a:hover { color: var(--arena); }
 .lead-form {
   background: var(--blanco);
   color: var(--texto);
-  border-radius: var(--radio);
-  padding: 1.6rem 1.4rem;
-  box-shadow: var(--sombra);
+  border-radius: 0;
+  padding: 1.7rem 1.5rem;
+  box-shadow: none;
+  /* v2: hoja de papel rasgado sobre el verde */
+  clip-path: var(--rasgado-c);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .20));
 }
 .field { margin-bottom: 1rem; }
 .field-row { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
@@ -397,14 +563,23 @@ a:hover { color: var(--arena); }
 .lead-form .btn { border: none; font-size: 1rem; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--aire); padding: 3rem 0 2.4rem; text-align: center; }
-.site-footer .logo { width: 150px; margin: 0 auto 1rem; }
+.site-footer { background: var(--aire); padding: 3.4rem 0 2.4rem; text-align: center; position: relative; }
+.site-footer .logo { width: 200px; margin: 0 auto 1rem; }
 .footer-slogan {
   font-family: var(--fuente-titulo);
-  font-size: 1.6rem;
+  font-size: 2.2rem;
   letter-spacing: .05em;
   color: var(--verde);
   margin-bottom: .4em;
+  filter: url(#rugoso);
+}
+.footer-slogan::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  background: var(--arena);
+  margin: .5em auto 0;
 }
 .site-footer p { color: var(--texto-claro); font-size: .94rem; }
 .footer-legal { font-size: .8rem !important; max-width: 60ch; margin: 1.4rem auto 0; }
@@ -417,6 +592,14 @@ a:hover { color: var(--arena); }
   .field-row { grid-template-columns: 1fr 1fr; }
   .brand .logo { width: 60px; }
   .hero-content { padding-bottom: 4rem; }
+  /* v2: en escritorio el collage se nota un poco más */
+  .card { transform: rotate(-1.2deg); }
+  .cards-3 .card:nth-child(even) { transform: rotate(1deg); }
+  .photo-row figure { transform: rotate(-1.4deg); }
+  .photo-row figure:nth-child(2) { transform: rotate(1.3deg); }
+  .photo-row figure:nth-child(3) { transform: rotate(-.9deg); }
+  .steps li { transform: rotate(-1deg); }
+  .steps li:nth-child(even) { transform: rotate(1deg); }
 }
 
 @media (min-width: 1020px) {
@@ -429,6 +612,23 @@ a:hover { color: var(--arena); }
   .historia-media { position: sticky; top: 6.5rem; }
   .form-grid { grid-template-columns: .9fr 1.1fr; align-items: start; }
   .form-intro { position: sticky; top: 6.5rem; }
+  /* v2: línea curva fina con puntos uniendo las tiras del proceso
+     (3 columnas × 2 filas: la línea cruza por el hueco entre filas) */
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 1%;
+    right: 1%;
+    top: 50%;
+    height: 24px;
+    margin-top: -12px;
+    background-image: var(--linea-curva);
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: 320px 24px;
+    z-index: 0;
+  }
+  .steps li { z-index: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

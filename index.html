@@ -42,6 +42,16 @@
 </script>
 </head>
 <body>
+<!-- Filtro rugoso sutil para los títulos display (efecto Kraft Nine del manual).
+     SVG en línea, oculto: solo define el filtro, no pinta nada. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rugoso" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.045" numOctaves="2" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="#inicio" aria-label="Migrante Pizza a la leña — inicio">
